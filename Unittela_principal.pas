@@ -55,7 +55,13 @@ begin
            edtNome.SetFocus;
            // Faz o código parar
            Exit;
-        end;
+        end
+            // Se o tamanho da palavra do edtNome for menor que 4, vai aparecer a mensagem na tela
+            else if Length(Trim(edtNome.Text)) < 4  then
+              begin
+                 ShowMessage('Nome Muito Curto!!');
+                 Exit;
+              end;
         // Adiciona o texto dentro da lstClientes
         lstClientes.Items.Add(edtNome.Text);
         // Limpa a caixa de texto edtNome
